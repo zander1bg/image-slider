@@ -1,0 +1,115 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color:bisque;
+    font-family: sans-serif;
+}
+
+/* Основен контейнер на слайдъра */
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px; /* Размер по задание: w500px */
+    height: 300px;    /* Размер по задание: h300px */
+    overflow: hidden;
+    border-radius: 10px; /* Бордер радиус от 10px */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    background-color: #e0e0e0;
+}
+
+/* Контейнер за самите снимки */
+.slider-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease-in-out;
+}
+
+/* Индивидуален слайд */
+.slide {
+    min-width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Снимките в слайдовете */
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Снимките се центрират в средата и запълват пространството */
+    user-select: none;
+}
+
+/* Навигационни стрелки */
+/* Навигационни стрелки - КОРИГИРАН КОД */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease, background-color 0.2s;
+    z-index: 10; /* Гарантира, че стрелките винаги са най-отгоре над снимките */
+    
+    /* Скриване по подразбиране */
+    visibility: hidden;
+    opacity: 0; 
+}
+
+/* Показване на стрелките само при ховър върху целия контейнер */
+.slider-container:hover .arrow {
+    visibility: visible;
+    opacity: 1;
+}
+
+.arrow:hover {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.arrow-left {
+    left: 15px;
+}
+
+.arrow-right {
+    right: 15px;
+}
+
+/* Респонсив дизайн за мобилни устройства */
+@media (max-width: 540px) {
+    .slider-container {
+        max-width: 90%; /* Слайдърът става адаптивен на малки екрани */
+        height: auto;
+        aspect-ratio: 500 / 300; /* Запазва перфектната пропорция */
+    }
+    
+    /* На мобилни устройства няма ховър, затова показваме стрелките постоянно */
+    .arrow {
+        opacity: 1;
+        pointer-events: auto;
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+    .arrow-left { left: 8px; }
+    .arrow-right { right: 8px; }
+}
